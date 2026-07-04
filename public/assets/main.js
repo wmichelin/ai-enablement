@@ -82,15 +82,24 @@
 
     injectStructuredData(cfg, base, ogImageAbs);
 
-    // Tag the lead form so every submission records its source domain/brand.
-    var domainField = document.querySelector('input[name="site_domain"]');
-    var brandField = document.querySelector('input[name="site_brand"]');
-    if (domainField) domainField.value = window.location.hostname;
-    if (brandField) brandField.value = cfg.brand;
+    // Tag the lead form with the source domain plus any ad-campaign params
+    // (utm_*, gclid, fbclid) so each lead in the responses sheet is attributable
+    // to the domain AND the campaign/ad that drove it. Params are captured on
+    // first landing and kept in sessionStorage so they survive in-site navigation.
+    var AD_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
+    try {
+      var captured = AD_PARAMS.filter(function (k) { return params.has(k); })
+        .map(function (k) { return k + "=" + params.get(k); })
+        .join("&");
+      if (captured) sessionStorage.setItem("ad_attribution", captured);
+    } catch (err) { /* sessionStorage unavailable (private mode etc.) — skip */ }
 
-    // Set hidden source-site field
     var sourceField = document.getElementById('source-site');
-    if (sourceField) sourceField.value = window.location.hostname;
+    if (sourceField) {
+      var attribution = "";
+      try { attribution = sessionStorage.getItem("ad_attribution") || ""; } catch (err) {}
+      sourceField.value = window.location.hostname + (attribution ? " | " + attribution : "");
+    }
 
     // Submit inline form to Google Forms via fetch
     var auditForm = document.getElementById('audit-form');
@@ -159,8 +168,8 @@
       bar.innerHTML =
         "Preview demo — form submissions are disabled here. " +
         "Switch variant: " +
-        '<a href="?site=nc">NC</a> Â· ' +
-        '<a href="?site=cary">Cary</a> Â· ' +
+        '<a href="?site=nc">NC</a> &middot; ' +
+        '<a href="?site=cary">Cary</a> &middot; ' +
         '<a href="?site=rtp">RTP</a>';
       document.body.insertBefore(bar, document.body.firstChild);
     }

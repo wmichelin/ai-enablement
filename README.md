@@ -15,8 +15,9 @@ All three domains serve the **same page**, customized at runtime by hostname:
 | `caryncai.com` | Cary AI | Local, Cary NC | Teal |
 | `rtpaisolutions.com` | RTP AI Solutions | Research Triangle / tech corridor | Indigo |
 
-Each lead is tagged with the domain it came from (`site_domain` / `site_brand`
-hidden fields) so submissions can be attributed to the right site.
+Each lead is tagged with the domain it came from, plus any ad-campaign params
+(`utm_*`, `gclid`, `fbclid`) captured on landing, via a hidden source field on
+the form — so submissions can be attributed to the right site and campaign.
 
 ## Live preview (GitHub Pages)
 

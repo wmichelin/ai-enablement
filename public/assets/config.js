@@ -17,9 +17,9 @@ window.SITE_CONFIG = {
     accentDark: "#1e40af",
     headline: "Practical AI for North Carolina businesses",
     subhead:
-      "We're a local North Carolina team that helps small and medium businesses put large language models to work on real, time-consuming work — and we'll sit down with you in person, without the hype, the risk, or an in-house AI team.",
+      "We're a local North Carolina team that helps small and medium businesses put large language models to work on the repetitive tasks eating up their day — and we'll sit down with you in person, without the hype, the risk, or an in-house AI team.",
     locationLine: "A local North Carolina team — happy to meet you in person.",
-    ctaNote: "Local and in person. Founding-client rates for the first NC businesses we partner with.",
+    ctaNote: "Local and in person. We keep our client roster small, so every engagement gets our full attention.",
     // SEO
     keywords:
       "AI consulting North Carolina, LLM integration, AI for small business NC, ChatGPT for business, AI automation North Carolina",
@@ -39,7 +39,7 @@ window.SITE_CONFIG = {
     subhead:
       "A local Cary partner helping Triangle-area small businesses adopt large language models for the repetitive text and document work eating up your team's day — and we'll meet you in person, right here in town.",
     locationLine: "Based in Cary, NC — we meet local businesses face to face.",
-    ctaNote: "Based in Cary — let's meet in person. Founding-client rates for the first Cary businesses we partner with.",
+    ctaNote: "Based in Cary — let's meet in person. We take on a limited number of Triangle clients at a time.",
     // SEO
     keywords:
       "AI consultant Cary NC, AI for small business Cary, LLM integration Cary, AI automation Triangle NC, ChatGPT consultant Cary",
@@ -59,7 +59,7 @@ window.SITE_CONFIG = {
     subhead:
       "A local Triangle team helping growing RTP companies turn high-ROI workflows into secure, dependable LLM integrations — built on-site, in person, and proven by results.",
     locationLine: "Local to the Research Triangle Park region — we'll meet you on-site.",
-    ctaNote: "Local and on-site. Founding-client rates for our first Triangle partners.",
+    ctaNote: "Local and on-site. We take on a few new Triangle engagements each quarter — most start with the free audit.",
     // SEO
     keywords:
       "AI solutions RTP, LLM integration Research Triangle, AI consulting Durham NC, enterprise AI Triangle NC, AI automation RTP",

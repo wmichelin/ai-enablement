@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /thanks.html
+# thanks.html is intentionally NOT disallowed here: it carries a noindex meta
+# tag, and crawlers must be able to fetch the page to see it. A Disallow line
+# would also advertise the URL to scanners that read robots.txt for targets.
 
 Sitemap: https://ncartificialintelligence.com/sitemap.xml
 Sitemap: https://caryncai.com/sitemap.xml

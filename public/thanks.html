@@ -8,9 +8,25 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-DRT9H3H2EL');
-      // Conversion signal: reaching this page means a lead form was submitted.
-      // Marked as a key event in GA4 and imported into ad platforms.
-      gtag('event', 'generate_lead');
+      // Conversion signal, gated so it means "a form was just submitted" rather
+      // than "this page got loaded": the submit handler in main.js sets a
+      // one-time sessionStorage flag before redirecting here. Direct visits,
+      // reloads, bots, and local/GitHub-Pages previews must not fire it —
+      // this event is imported into ad platforms as the conversion they bid on.
+      (function () {
+        var host = window.location.hostname.replace(/^www\./, "").toLowerCase();
+        var isPreview =
+          /\.github\.io$/.test(host) ||
+          host === "localhost" ||
+          host === "127.0.0.1" ||
+          host === "";
+        var submitted = false;
+        try {
+          submitted = sessionStorage.getItem("lead_submitted") === "1";
+          if (submitted) sessionStorage.removeItem("lead_submitted");
+        } catch (err) { /* sessionStorage unavailable — treat as not submitted */ }
+        if (submitted && !isPreview) gtag('event', 'generate_lead');
+      })();
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

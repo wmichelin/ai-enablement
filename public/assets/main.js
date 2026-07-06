@@ -108,6 +108,9 @@
         e.preventDefault();
         var btn = auditForm.querySelector('button[type="submit"]');
         if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        // One-time flag read (and cleared) by thanks.html so the generate_lead
+        // conversion event only fires after a real submission, not on any load.
+        try { sessionStorage.setItem('lead_submitted', '1'); } catch (err) {}
         fetch('https://docs.google.com/forms/d/e/1FAIpQLSct09jEm7KFgqazRBSHuSHnVtyFLjKHujhhD452P3IpsdXMZw/formResponse', {
           method: 'POST',
           body: (function() { var fd = new FormData(auditForm); fd.append('pageHistory', '0,1'); return fd; })(),

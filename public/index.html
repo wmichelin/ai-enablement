@@ -7,15 +7,17 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-DRT9H3H2EL');
+      if (/^(www\.)?(ncartificialintelligence|caryncai|rtpaisolutions)\.com$/.test(location.hostname) && !new URLSearchParams(location.search).has('preview')) {
+        gtag('config', 'G-DRT9H3H2EL');
+      }
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-bind="title">AI for small &amp; medium businesses</title>
-    <meta name="description" data-bind="description" content="A local team helping small and medium businesses put large language models to work on the repetitive tasks eating up their day — and we'll meet you in person." />
-    <meta name="keywords" data-bind="keywords" content="" />
+    <meta name="description" data-bind="description" content="Work with a local forward deployed engineer in North Carolina to automate everyday tasks with AI. Start with a free workflow audit in person or by phone." />
+    <meta name="keywords" data-bind="keywords" content="forward deployed engineer, AI consulting North Carolina, LLM integration" />
     <meta name="robots" content="index,follow" />
-    <meta name="theme-color" data-bind="themeColor" content="#2563eb" />
+    <meta name="theme-color" data-bind="themeColor" content="#101d33" />
     <link rel="canonical" data-bind="canonical" href="" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
@@ -26,6 +28,7 @@
     <meta property="og:description" data-bind="description" content="" />
     <meta property="og:url" data-bind="canonical" content="" />
     <meta property="og:image" data-bind="ogImageAbs" content="" />
+    <meta property="og:image:alt" data-bind="ogTitle" content="" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -38,157 +41,141 @@
     <!-- Structured data for local SEO (filled per-domain by main.js) -->
     <script type="application/ld+json" id="ld-json">{}</script>
 
-    <link rel="stylesheet" href="assets/styles.css" />
-
-    <!-- Per-domain config + early theme.
-         Resolving the brand and applying its accent color here (before the body
-         paints) prevents a flash of the default blue theme before main.js runs. -->
     <script src="assets/config.js"></script>
-    <script>
-      (function () {
-        var cfg = window.resolveSiteConfig && window.resolveSiteConfig();
-        if (!cfg) return;
-        var root = document.documentElement;
-        if (cfg.accent) root.style.setProperty("--accent", cfg.accent);
-        if (cfg.accentDark) root.style.setProperty("--accent-dark", cfg.accentDark);
-        // Match the mobile browser-chrome color to the brand right away too.
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta && cfg.accent) themeMeta.setAttribute("content", cfg.accent);
-      })();
-    </script>
+    <link rel="preload" href="assets/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/styles.css" />
   </head>
-  <body>
-    <header class="site-header">
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    </svg>
+    <header class="site-header wrap">
       <a class="wordmark" href="#top">
-        <span class="wordmark-mark" data-bind="wordmark">AI</span>
+        <img src="favicon.svg" alt="" width="42" height="42">
+        <span data-bind="brand">NC Artificial Intelligence</span>
       </a>
-      <a class="header-cta" href="#interest">Get a free audit</a>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden></button>
+      <nav aria-label="Main navigation" id="navigation">
+        <a href="#services">Use cases</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Data privacy</a>
+      </nav>
+      <a class="header-cta" href="#interest"><span><span>Get a </span>free audit</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </header>
 
-    <main id="top">
-      <!-- Hero -->
-      <section class="hero">
-        <p class="eyebrow" data-bind="region">For local businesses</p>
-        <h1 data-bind="headline">Practical AI for small &amp; medium businesses</h1>
-        <p class="subhead" data-bind="subhead">
-          We're a local team that helps small and medium businesses put large language
-          models to work on the repetitive tasks eating up their day — and we'll meet
-          you in person, without the hype, the risk, or an in-house AI team.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#interest">Get your free AI workflow audit</a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
-        </div>
-        <p class="hero-note" data-bind="ctaNote"></p>
-      </section>
-
-      <!-- Problem -->
-      <section class="band">
-        <div class="band-inner">
-          <h2>You know AI could help. Acting on it is the hard part.</h2>
-          <p class="lede">
-            Most teams sense the value but stall: unclear use cases, fear of data and
-            security risks, no in-house AI skills, and a noisy market of tools that are
-            impossible to evaluate. We remove the guesswork and do the work.
-          </p>
-        </div>
-      </section>
-
-      <!-- Offerings -->
-      <section class="section" id="services">
-        <h2 class="section-title">Where we save teams the most time</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>Customer support automation</h3>
-            <p>Draft replies, triage inboxes, and answer common questions from your own knowledge — with a human in the loop.</p>
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="wrap">
+          <h1 id="headline">Practical AI for<br><em data-bind="region">North Carolina</em> <span data-bind="audience">businesses</span></h1>
+          <p class="subhead" data-bind="subhead">We help small businesses across the state use AI to handle routine emails, draft documents and find answers in their own files.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#interest">Get a free AI workflow audit <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="learn" href="#how">How it works <svg aria-hidden="true"><use href="#down"/></svg></a>
           </div>
-          <div class="card">
+        </div>
+      </section>
+
+      <section id="services" class="wrap section" aria-labelledby="services-title">
+        <p class="eyebrow">Use cases</p>
+        <h2 id="services-title">Everyday work AI can help with</h2>
+        <div class="examples">
+          <article>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M4 21V9a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v4M4 21a4 4 0 0 0 4 4h1v7l7-7m-6-13h13m-13 6h4"/>
+              <path d="M18 21a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v5l-6-5h-3a4 4 0 0 1-4-4z"/>
+            </svg>
+            <h3>Customer support</h3>
+            <p>Sort the inbox and draft answers using your own policies. Your team reviews each reply before it goes out.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M31 12V9l-6-6H9Q6 3 6 6v28q0 3 3 3h19q3 0 3-3v-4M23 3v9h8M12 13h5m-5 6h8m-8 6h3"/>
+              <path d="m22 25 10-10 4 4-10 10-6 2z"/>
+            </svg>
             <h3>Document drafting</h3>
-            <p>Turn templates, notes, and source material into first-draft contracts, proposals, and reports in minutes.</p>
-          </div>
-          <div class="card">
-            <h3>Internal knowledge search</h3>
-            <p>Let your team ask questions in plain English and get answers from your docs, policies, and past work.</p>
-          </div>
-          <div class="card">
+            <p>Turn meeting notes and a template into a first draft of a proposal, contract or report.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="17" cy="17" r="13"/><path d="m26 26 11 11M11 14h12m-12 6h8"/>
+            </svg>
+            <h3>Internal search</h3>
+            <p>Ask a question in plain English and find the answer in company files, handbooks and past projects.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="4" y="5" width="32" height="30" rx="4"/><path d="M4 15h32M4 25h32M15 15v20M25 15v20"/>
+            </svg>
             <h3>Data extraction</h3>
-            <p>Pull structured data out of PDFs, emails, and forms so people stop copying fields by hand.</p>
-          </div>
+            <p>Pull dates, totals and customer details from PDFs, emails and forms into the right spreadsheet columns.</p>
+          </article>
         </div>
       </section>
 
-      <!-- How it works -->
-      <section class="band" id="how">
-        <div class="band-inner">
-          <h2>How it works</h2>
+      <section id="how" class="band" aria-labelledby="process-title">
+        <div class="section wrap split">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="process-title">An engineer <br><em>on your team</em></h2>
+            <p class="body-copy">A forward deployed engineer works directly with the people doing the job. We can meet at your office, see where tasks pile up and build a tool around the way you work.</p>
+          </div>
           <ol class="steps">
             <li>
-              <span class="step-num">1</span>
-              <div>
-                <h3>Free workflow audit</h3>
-                <p>A short, no-obligation review of your day-to-day work to find the highest-ROI places AI can help — in person at your office or over a call, whichever you prefer.</p>
-              </div>
+              <h3>Start with a free workflow audit</h3>
+              <p>Show us a task that takes too long. In person or over a call, we’ll look for a practical place to try AI. There’s no obligation to continue.</p>
             </li>
             <li>
-              <span class="step-num">2</span>
-              <div>
-                <h3>We build and integrate</h3>
-                <p>A fixed-scope implementation that fits how your team already works — and that they'll actually use.</p>
-              </div>
+              <h3>Build and test it together</h3>
+              <p>We agree on a fixed scope, connect the tools you use and test the results with your team on real examples.</p>
             </li>
             <li>
-              <span class="step-num">3</span>
-              <div>
-                <h3>Ongoing optimization</h3>
-                <p>We monitor, refine, and expand what's working so the value compounds instead of fading.</p>
-              </div>
+              <h3>Refine it as you go</h3>
+              <p>We review what saved time, adjust the parts that needed corrections and help you decide where to expand.</p>
             </li>
           </ol>
         </div>
-      </section>
-
-      <!-- Trust / security -->
-      <section class="section trust">
-        <div class="trust-inner">
-          <h2 class="section-title">Your data stays yours</h2>
-          <p class="lede center">
-            Security and data-handling aren't an afterthought — they're part of the offer
-            from day one. We'll walk you through exactly how your information is handled
-            before anything touches a model, and give you a clear policy you can keep on file.
-          </p>
+        <div class="trust wrap" id="privacy">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 14 6v10c0 9-7 15-14 18C13 34 6 28 6 19V9z"/><path d="m14 20 4 4 8-9"/></svg>
+          <div>
+            <h3>Your data stays yours</h3>
+            <p>Before a model sees your information, we’ll walk you through what it can access and give you a written data handling policy.</p>
+          </div>
+          <a href="privacy.html" class="learn">Privacy policy <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
 
-      <!-- Contact / interest form (Google Forms embed) -->
-      <section class="section form-section" id="interest">
-        <div class="form-card">
-          <h2>Get your free AI workflow audit</h2>
-          <p class="form-intro">
-            Tell us a little about your business and the work that eats up the most time.
-            We're local, so we'll follow up to schedule a free, no-pressure audit — in
-            person or over a call, whichever works for you.
+      <section id="interest" class="section wrap split" aria-labelledby="audit-title">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="audit-title">Get your free <br><em>AI workflow audit</em></h2>
+          <p class="body-copy">Tell us what’s taking up your team’s time. We’ll follow up by email to arrange a conversation in person or over a call.</p>
+          <p class="location">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-bind="locationLine"></span>
           </p>
-
-          <form id="audit-form">
+        </div>
+        <form id="audit-form" method="post">
           <div class="field-row">
             <div class="field">
-              <label for="af-name">Your name <span style="color:#e53e3e">*</span></label>
-              <input id="af-name" type="text" name="entry.393898774" required>
+              <label for="af-name">Your name <span aria-hidden="true">*</span></label>
+              <input id="af-name" autocomplete="name" type="text" name="entry.393898774" required>
             </div>
             <div class="field">
-              <label for="af-email">Work email <span style="color:#e53e3e">*</span></label>
-              <input id="af-email" type="email" name="entry.1740288603" required>
+              <label for="af-email">Work email <span aria-hidden="true">*</span></label>
+              <input id="af-email" autocomplete="email" type="email" name="entry.1740288603" required>
             </div>
           </div>
           <div class="field-row">
             <div class="field">
               <label for="af-company">Company</label>
-              <input id="af-company" type="text" name="entry.1974525754">
+              <input id="af-company" autocomplete="organization" type="text" name="entry.1974525754">
             </div>
             <div class="field">
               <label for="af-industry">Industry</label>
               <select id="af-industry" name="entry.1493148718">
-                <option value="">Choose…</option>
+                <option value="">Select industry</option>
                 <option value="Law firm">Law firm</option>
                 <option value="Real estate">Real estate</option>
                 <option value="Marketing agency">Marketing agency</option>
@@ -199,24 +186,24 @@
             </div>
           </div>
           <div class="field">
-            <label for="af-task">What's the most repetitive task you'd want help with?</label>
-            <textarea id="af-task" name="entry.1427098766" rows="3" placeholder="e.g. answering the same customer emails, drafting proposals, pulling data out of PDFs…"></textarea>
+            <label for="af-task">What repetitive task would you like help with?</label>
+            <textarea id="af-task" name="entry.1427098766" rows="3" placeholder="For example, copying invoice totals from PDFs into a spreadsheet"></textarea>
           </div>
           <input type="hidden" name="entry.1677929165" id="source-site">
-          <button type="submit" class="btn btn-primary btn-block">Request my free audit →</button>
+          <button type="submit" class="btn"><span>Request my free audit</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p id="audit-status" role="status"></p>
         </form>
-        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p class="footer-brand" data-bind="brand">AI Integration Services</p>
-      <p class="footer-location" data-bind="locationLine"></p>
-      <p class="footer-legal">&copy; <span data-bind="year">2026</span> <span data-bind="brand">AI Integration Services</span>. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a></p>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="index.html">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span data-bind="brand">NC Artificial Intelligence</span>
+      </a>
+      <p data-bind="locationLine"></p>
+      <p>&copy; <span data-bind="year">2026</span> · <a href="privacy.html">Privacy policy</a></p>
     </footer>
-
-    <!-- config.js is loaded in <head> (above) for the early theme; main.js fills
-         in copy and SEO once the DOM is ready. -->
     <script src="assets/main.js"></script>
   </body>
 </html>

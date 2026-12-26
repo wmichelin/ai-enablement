@@ -1,145 +1,92 @@
-/*
- * Applies the per-domain configuration at runtime and wires up SEO.
- *
- * The same static page is served from all three domains. Here we:
- *   1. Pick the config for the current hostname (or a ?site= override).
- *   2. Fill every [data-bind] slot — copy, accent color, and SEO meta tags.
- *   3. Inject JSON-LD structured data for local SEO.
- *   4. Tag the lead form with the source domain so submissions are segmented.
- *   5. In "preview mode" (e.g. the GitHub Pages demo) mark the page noindex and
- *      make the form navigate to the thank-you page without a real backend.
- */
 (function () {
-  var params = new URLSearchParams(window.location.search);
+  const cfg = window.resolveSiteConfig();
+  const params = new URLSearchParams(location.search);
+  const host = location.hostname.replace(/^www\./, "").toLowerCase();
+  const preview = params.has("preview") || /\.github\.io$/.test(host)
+    || /^deploy-preview-\d+--.+\.netlify\.app$/.test(host)
+    || ["localhost", "127.0.0.1", "[::1]", ""].includes(host);
+  const base = location.origin + location.pathname.replace(/index\.html$/, "");
+  const headline = "Practical AI for " + cfg.region + " " + cfg.audience;
+  const values = {
+    ...cfg,
+    title: cfg.brand + " — AI consulting for " + cfg.region + " " + cfg.audience,
+    ogTitle: headline + " | " + cfg.brand,
+    ogImageAbs: new URL(cfg.ogImage, location.href).href,
+    canonical: base,
+    year: String(new Date().getFullYear()),
+  };
 
-  // Preview mode: the live demo host, localhost, or an explicit ?preview flag.
-  // In preview the form has no backend, so we intercept it and skip indexing.
-  var host = window.location.hostname.replace(/^www\./, "").toLowerCase();
-  var IS_PREVIEW =
-    params.has("preview") ||
-    /\.github\.io$/.test(host) ||
-    host === "localhost" ||
-    host === "127.0.0.1";
-
-  function pickConfig() {
-    // Same resolver the early <head> theme script uses, so copy and color
-    // always agree on which brand is active.
-    if (window.resolveSiteConfig) return window.resolveSiteConfig();
-    return window.SITE_CONFIG[host] || window.SITE_CONFIG_DEFAULT;
-  }
-
-  function canonicalBase() {
-    // Self-referencing canonical: each live domain is canonical for itself.
-    return (
-      window.location.origin +
-      window.location.pathname.replace(/index\.html$/, "")
-    );
-  }
-
-  function apply(cfg) {
-    if (!cfg) return;
-
-    var root = document.documentElement;
-    if (cfg.accent) root.style.setProperty("--accent", cfg.accent);
-    if (cfg.accentDark) root.style.setProperty("--accent-dark", cfg.accentDark);
-
-    var base = canonicalBase();
-    var ogImageAbs = cfg.ogImage ? new URL(cfg.ogImage, base).href : "";
-
-    // Keys that are computed rather than read straight from the config.
-    var computed = {
-      title: cfg.brand + " — AI for " + cfg.region + " businesses",
-      description: cfg.subhead,
-      ogTitle: cfg.headline + " | " + cfg.brand,
-      canonical: base,
-      ogImageAbs: ogImageAbs,
-      themeColor: cfg.accent,
-      year: String(new Date().getFullYear()),
-    };
-
-    document.querySelectorAll("[data-bind]").forEach(function (el) {
-      var key = el.getAttribute("data-bind");
-      var value = key in computed ? computed[key] : cfg[key];
-      if (value == null) return;
-
-      if (el.tagName === "TITLE") {
-        document.title = value;
-      } else if (el.tagName === "META") {
-        el.setAttribute("content", value);
-      } else if (el.tagName === "LINK") {
-        el.setAttribute("href", value);
-      } else {
-        // config values may contain intentional markup (e.g. &nbsp;)
-        el.innerHTML = value;
+  document.querySelectorAll("[data-bind]").forEach(function (el) {
+    const value = values[el.dataset.bind];
+    if (value == null) return;
+    if (el.tagName === "META") el.content = value;
+    else if (el.tagName === "LINK") el.href = value;
+    else el.textContent = value;
+  });
+  const menu = document.querySelector(".menu-toggle");
+  if (menu) {
+    menu.hidden = false;
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target)) menu.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.setAttribute("aria-expanded", "false");
+        menu.focus();
       }
     });
-
-    // The privacy page shows a brand contact address as both link text and href.
-    var mail = document.querySelector("a.contact-email");
-    if (mail && cfg.privacyEmail) {
-      mail.setAttribute("href", "mailto:" + cfg.privacyEmail);
-    }
-
-    injectStructuredData(cfg, base, ogImageAbs);
-
-    // Tag the lead form with the source domain plus any ad-campaign params
-    // (utm_*, gclid, fbclid) so each lead in the responses sheet is attributable
-    // to the domain AND the campaign/ad that drove it. Params are captured on
-    // first landing and kept in sessionStorage so they survive in-site navigation.
-    var AD_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
-    try {
-      var captured = AD_PARAMS.filter(function (k) { return params.has(k); })
-        .map(function (k) { return k + "=" + params.get(k); })
-        .join("&");
-      if (captured) sessionStorage.setItem("ad_attribution", captured);
-    } catch (err) { /* sessionStorage unavailable (private mode etc.) — skip */ }
-
-    var sourceField = document.getElementById('source-site');
-    if (sourceField) {
-      var attribution = "";
-      try { attribution = sessionStorage.getItem("ad_attribution") || ""; } catch (err) {}
-      sourceField.value = window.location.hostname + (attribution ? " | " + attribution : "");
-    }
-
-    // Submit inline form to Google Forms via fetch
-    var auditForm = document.getElementById('audit-form');
-    if (auditForm) {
-      auditForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var btn = auditForm.querySelector('button[type="submit"]');
-        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-        // One-time flag read (and cleared) by thanks.html so the generate_lead
-        // conversion event only fires after a real submission, not on any load.
-        try { sessionStorage.setItem('lead_submitted', '1'); } catch (err) {}
-        fetch('https://docs.google.com/forms/d/e/1FAIpQLSct09jEm7KFgqazRBSHuSHnVtyFLjKHujhhD452P3IpsdXMZw/formResponse', {
-          method: 'POST',
-          body: (function() { var fd = new FormData(auditForm); fd.append('pageHistory', '0,1'); return fd; })(),
-          mode: 'no-cors'
-        }).then(function() {
-          var site = new URLSearchParams(window.location.search).get('site');
-          window.location.href = 'thanks.html' + (site ? '?site=' + site : '');
-        }).catch(function() {
-          var site = new URLSearchParams(window.location.search).get('site');
-          window.location.href = 'thanks.html' + (site ? '?site=' + site : '');
-        });
-      });
-    }
-
-    if (IS_PREVIEW) enablePreviewMode(cfg);
   }
 
-  function injectStructuredData(cfg, base, ogImageAbs) {
-    var node = document.getElementById("ld-json");
-    if (!node) return;
-    var data = {
+  const mail = document.querySelector("a.contact-email");
+  if (mail) mail.href = "mailto:" + cfg.privacyEmail;
+
+  // Carry preview selections through the privacy and confirmation pages.
+  function localLink(path) {
+    const url = new URL(path, location.href);
+    if (params.has("site")) url.searchParams.set("site", cfg.theme);
+    if (params.has("preview")) url.searchParams.set("preview", "1");
+    return url.href;
+  }
+  // Netlify rewrites .html links to clean paths in production.
+  document.querySelectorAll('a[href]:not([href^="#"])').forEach(function (a) {
+    if (a.origin === location.origin) a.href = localLink(a.href);
+  });
+  if (preview) {
+    document.querySelector('meta[name="robots"]').content = "noindex,nofollow";
+    const bar = document.createElement("aside");
+    bar.className = "preview-banner";
+    bar.setAttribute("aria-label", "Preview controls");
+    bar.append("Preview · Submissions disabled");
+    for (const key of Object.keys(window.ALIASES)) {
+      const link = document.createElement("a");
+      const url = new URL(location.href);
+      url.searchParams.set("site", key);
+      link.href = url.href;
+      link.textContent = key === "cary" ? "Cary" : key.toUpperCase();
+      if (cfg.theme === key) link.setAttribute("aria-current", "page");
+      bar.append(link);
+    }
+    document.body.append(bar);
+    const confirmation = document.querySelector(".confirmation");
+    if (confirmation) {
+      confirmation.querySelector(".eyebrow").textContent = "Preview";
+      confirmation.querySelector("h1").textContent = "Confirmation page";
+      confirmation.querySelector(".subhead").textContent = "No request was sent. On the live site, visitors see the next steps for scheduling their audit here.";
+    }
+  }
+
+  const ld = document.getElementById("ld-json");
+  if (ld) {
+    ld.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       name: cfg.brand,
-      description: cfg.subhead,
+      description: cfg.description,
       url: base,
-      image: ogImageAbs || undefined,
-      serviceType:
-        "AI and LLM integration services for small and medium businesses",
+      image: values.ogImageAbs,
       areaServed: { "@type": "AdministrativeArea", name: cfg.areaServed },
       address: {
         "@type": "PostalAddress",
@@ -148,47 +95,57 @@
         addressCountry: "US",
       },
       knowsAbout: [
-        "Large language models",
-        "AI automation",
-        "Customer support automation",
-        "Document drafting",
-        "Internal knowledge search",
-        "Data extraction",
+        "AI and LLM integration", "Forward deployed engineering", "AI automation",
+        "Customer support automation", "Document drafting", "Internal knowledge search", "Data extraction",
       ],
-    };
-    node.textContent = JSON.stringify(data);
+    });
   }
 
-  function enablePreviewMode(cfg) {
-    // Keep the demo out of search results.
-    var robots = document.querySelector('meta[name="robots"]');
-    if (robots) robots.setAttribute("content", "noindex,nofollow");
+  const form = document.getElementById("audit-form");
+  if (!form) return;
 
-    // A small banner so it's clear this is a non-live demo.
-    if (!document.querySelector(".preview-banner")) {
-      var bar = document.createElement("div");
-      bar.className = "preview-banner";
-      bar.innerHTML =
-        "Preview demo — form submissions are disabled here. " +
-        "Switch variant: " +
-        '<a href="?site=nc">NC</a> &middot; ' +
-        '<a href="?site=cary">Cary</a> &middot; ' +
-        '<a href="?site=rtp">RTP</a>';
-      document.body.insertBefore(bar, document.body.firstChild);
+  // Keep the landing source when a visitor reads the privacy policy and returns.
+  const adKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
+  let attribution = adKeys.filter(key => params.has(key)).map(key => key + "=" + params.get(key)).join("&");
+  try {
+    if (attribution) sessionStorage.setItem("ad_attribution", attribution);
+    else attribution = sessionStorage.getItem("ad_attribution") || "";
+  } catch { /* Storage may be unavailable. Keep the current URL's attribution. */ }
+  document.getElementById("source-site").value = location.hostname + (attribution ? " | " + attribution : "");
+
+  const button = form.querySelector('button[type="submit"]');
+  const label = button.querySelector("span");
+  const status = document.getElementById("audit-status");
+  if (preview) {
+    status.textContent = "Preview only. This form won’t send your information.";
+    label.textContent = "Preview confirmation";
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (preview) {
+      location.href = localLink("thanks.html");
+      return;
     }
-
-    // The real form posts to Netlify; in preview there's no backend, so just
-    // route to the (branded) thank-you page instead of erroring on POST.
-
-  }
-
-  function init() {
-    apply(pickConfig());
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+    if (button.disabled) return;
+    const originalLabel = label.textContent;
+    button.disabled = true;
+    label.textContent = "Sending…";
+    status.textContent = "";
+    const data = new FormData(form);
+    data.append("pageHistory", "0,1");
+    try {
+      await fetch("https://docs.google.com/forms/d/e/1FAIpQLSct09jEm7KFgqazRBSHuSHnVtyFLjKHujhhD452P3IpsdXMZw/formResponse", {
+        method: "POST", body: data, mode: "no-cors",
+      });
+    } catch {
+      button.disabled = false;
+      label.textContent = originalLabel;
+      status.textContent = "We couldn’t send your request. Check your connection and try again.";
+      return;
+    }
+    // The cross-origin response is opaque. This signals a completed request only.
+    try { sessionStorage.setItem("lead_submitted", "1"); } catch { /* Optional conversion tracking. */ }
+    location.href = localLink("thanks.html");
+  });
 })();

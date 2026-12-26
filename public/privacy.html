@@ -7,25 +7,29 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-DRT9H3H2EL');
+      if (/^(www\.)?(ncartificialintelligence|caryncai|rtpaisolutions)\.com$/.test(location.hostname) && !new URLSearchParams(location.search).has('preview')) {
+        gtag('config', 'G-DRT9H3H2EL');
+      }
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy Policy</title>
     <meta name="robots" content="noindex,follow" />
-    <meta name="theme-color" data-bind="themeColor" content="#2563eb" />
+    <meta name="theme-color" data-bind="themeColor" content="#101d33" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="assets/config.js"></script>
+    <link rel="preload" href="assets/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
-  <body>
-    <header class="site-header">
+  <body class="secondary">
+    <header class="site-header wrap">
       <a class="wordmark" href="index.html">
-        <span class="wordmark-mark" data-bind="wordmark">AI</span>
+        <img src="favicon.svg" alt="" width="42" height="42">
+        <span data-bind="brand">NC Artificial Intelligence</span>
       </a>
     </header>
-
     <main id="top">
-      <section class="hero">
+      <section class="wrap page-heading">
         <p class="eyebrow">Privacy</p>
         <h1>Privacy Policy</h1>
         <p class="subhead">
@@ -34,7 +38,7 @@
         </p>
       </section>
 
-      <section class="section legal">
+      <section class="legal wrap">
         <p class="legal-meta">Last updated: July 4, 2026</p>
 
         <p>
@@ -142,16 +146,14 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p class="footer-brand" data-bind="brand">AI Integration Services</p>
-      <p class="footer-legal">
-        &copy; <span data-bind="year">2026</span>
-        <span data-bind="brand">AI Integration Services</span>. All rights reserved.
-        &middot; <a href="privacy.html">Privacy Policy</a>
-      </p>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="index.html">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span data-bind="brand">NC Artificial Intelligence</span>
+      </a>
+      <p data-bind="locationLine"></p>
+      <p>&copy; <span data-bind="year">2026</span> · <a href="privacy.html">Privacy policy</a></p>
     </footer>
-
-    <script src="assets/config.js"></script>
     <script src="assets/main.js"></script>
   </body>
 </html>

@@ -7,7 +7,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-DRT9H3H2EL');
+      if (/^(www\.)?(ncartificialintelligence|caryncai|rtpaisolutions)\.com$/.test(location.hostname) && !new URLSearchParams(location.search).has('preview')) {
+        gtag('config', 'G-DRT9H3H2EL');
+      }
       // Conversion signal, gated so it means "a form was just submitted" rather
       // than "this page got loaded": the submit handler in main.js sets a
       // one-time sessionStorage flag before redirecting here. Direct visits,
@@ -19,7 +21,8 @@
           /\.github\.io$/.test(host) ||
           host === "localhost" ||
           host === "127.0.0.1" ||
-          host === "";
+          host === "" ||
+          new URLSearchParams(location.search).has("preview");
         var submitted = false;
         try {
           submitted = sessionStorage.getItem("lead_submitted") === "1";
@@ -32,39 +35,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Thanks — we'll be in touch</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" data-bind="themeColor" content="#2563eb" />
+    <meta name="theme-color" data-bind="themeColor" content="#101d33" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="assets/config.js"></script>
+    <link rel="preload" href="assets/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
-  <body>
-    <header class="site-header">
+  <body class="secondary">
+    <header class="site-header wrap">
       <a class="wordmark" href="index.html">
-        <span class="wordmark-mark" data-bind="wordmark">AI</span>
+        <img src="favicon.svg" alt="" width="42" height="42">
+        <span data-bind="brand">NC Artificial Intelligence</span>
       </a>
     </header>
-
     <main id="top">
-      <section class="hero">
+      <section class="wrap page-heading confirmation">
         <p class="eyebrow">Request received</p>
-        <h1>Thanks — we'll be in touch soon.</h1>
+        <h1>Thanks for reaching out.</h1>
         <p class="subhead">
-          Your request reached us and we'll follow up by email to schedule your free
-          AI workflow audit. Since we're local, we can meet in person or jump on a
-          call — whatever's easiest for you. Expect to hear from us within one
+          We’ll follow up by email to schedule your free
+          AI workflow audit. We can meet in person or over a call. Expect to hear from us within one
           business day.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="index.html">Back to home</a>
+          <a class="btn" href="index.html">Back to home</a>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p class="footer-brand" data-bind="brand">AI Integration Services</p>
-      <p class="footer-legal">&copy; <span data-bind="year">2026</span> <span data-bind="brand">AI Integration Services</span>. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a></p>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="index.html">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span data-bind="brand">NC Artificial Intelligence</span>
+      </a>
+      <p data-bind="locationLine"></p>
+      <p>&copy; <span data-bind="year">2026</span> · <a href="privacy.html">Privacy policy</a></p>
     </footer>
-
-    <script src="assets/config.js"></script>
     <script src="assets/main.js"></script>
   </body>
 </html>

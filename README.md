@@ -3,13 +3,13 @@
 A single templated landing page for an LLM-integration services business serving
 small & medium businesses in the North Carolina / Research Triangle area. One
 static site is deployed once and served from three domains, each rendering the
-same page with its own brand, copy, and accent color.
+same page with its own brand, copy, color palette and landscape illustration.
 
 ## The three brands
 
 All three domains serve the **same page**, customized at runtime by hostname:
 
-| Domain | Brand | Focus | Accent |
+| Domain | Brand | Focus | Theme |
 | --- | --- | --- | --- |
 | `ncartificialintelligence.com` | NC Artificial Intelligence | Statewide North Carolina | Blue |
 | `caryncai.com` | Cary AI | Local, Cary NC | Teal |
@@ -52,11 +52,12 @@ After that, every push to the deploy branch republishes the preview automaticall
 ## How it works
 
 - **One static site**, deployed once, with all three domains pointed at it.
-- `public/assets/config.js` holds the per-domain copy, brand, and accent color.
+- `public/assets/config.js` sets the domain-specific copy, search description, keywords and theme. The matching palette and illustrated WebP background live in `public/assets/styles.css` and `public/assets/`.
 - `public/assets/main.js` reads `window.location.hostname` and applies the right
-  brand — fills in headings, colors, meta tags, and the form's hidden domain tag.
-- The contact form is **plain static HTML** so Netlify detects it automatically and
-  **emails each submission to you** — no backend, no API keys, free.
+  brand to the headings, meta tags and form attribution field.
+- The audit form sends requests to Google Forms. Localhost, GitHub Pages, Netlify pull request previews and
+  `?preview=1` simulate confirmation without posting to Google Forms or recording a lead.
+- DM Sans and Source Serif 4 are served locally. The licenses are in `public/assets/`.
 
 ```
 public/
@@ -65,17 +66,15 @@ public/
   favicon.svg
   robots.txt
   assets/
-    config.js       # <-- edit per-domain copy here
+    config.js       # edit per-domain copy and keywords here
     main.js         # applies the right brand at runtime
     styles.css
 netlify.toml        # publish config (no build step)
 ```
 
-## Deploying (free: hosting + forms + email)
+## Deploying
 
-This is set up for **Netlify**, which gives you free static hosting, free form
-handling (100 submissions/month), and **built-in email notifications** to your
-inbox — no third-party services or secrets required.
+Netlify hosts the static site. The audit form uses a separate Google Forms endpoint.
 
 ### 1. Push this repo to GitHub
 Merge the working branch into your default branch when ready.
@@ -103,23 +102,17 @@ shows you at your registrar). Netlify provisions free HTTPS certs for all three.
 > Because branding is chosen by hostname at runtime, each domain automatically
 > renders its own brand — no separate deploys needed.
 
-### 4. Turn on email notifications for leads
-1. Submit the form once on the live site so Netlify registers it (named
-   `ai-interest`).
-2. Go to **Site configuration → Forms → Form notifications → Add notification →
-   Email notification**.
-3. Set the destination address. Done — every submission now emails you, including
-   the `site_domain` field so you know which site produced it.
+## Forms and measurement
 
-You can also see/export all submissions under the **Forms** tab.
+The submitted fields in `public/index.html` use Google Forms entry IDs.
+`public/assets/main.js` adds the hostname and any captured campaign parameters.
+The form sends a cross-origin request. A network failure leaves the form open for
+retry. The browser cannot read Google's response, so confirm receipt in the
+responses sheet when testing delivery.
 
-## Analytics (optional)
-
-To track traffic per site for free, add a lightweight, privacy-friendly analytics
-tag (e.g. [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) or
-[GoatCounter](https://www.goatcounter.com/)). Drop the snippet into the `<head>`
-of `public/index.html`. The `site_domain` tag on each lead identifies which page
-produced it even though all sites share one Netlify Forms inbox.
+The production domains use GA4. The confirmation page consumes a one-time
+flag to trigger `generate_lead` after a request completes. A reload or a direct
+visit to the confirmation URL does not count as a new request.
 
 ## SEO
 
@@ -134,7 +127,7 @@ Each domain is search-optimized independently, generated per-brand at runtime:
 - **JSON-LD structured data** (`ProfessionalService`) with `areaServed` and a local
   address region for local/map search results.
 - **`robots.txt`** + **`sitemap.xml`** listing all three homepages.
-- `theme-color` set to each brand's accent.
+- `theme-color` set to each brand's sky color.
 
 After launch, submit `sitemap.xml` for each domain in **Google Search Console**
 (and Bing Webmaster Tools) to get them indexed. Edit per-brand SEO copy in
@@ -143,7 +136,7 @@ After launch, submit `sitemap.xml` for each domain in **Google Search Console**
 
 ## Editing copy
 
-All per-domain text and colors live in `public/assets/config.js`. Shared copy
+Edit regional copy in `public/assets/config.js` and colors in `public/assets/styles.css`. Shared copy
 (offerings, how-it-works, trust section) lives in `public/index.html`. No build
 step — edit, commit, push, and Netlify redeploys.
 

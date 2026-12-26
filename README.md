@@ -55,7 +55,7 @@ After that, every push to the deploy branch republishes the preview automaticall
 - `public/assets/config.js` sets the domain-specific copy, search description, keywords and theme. The matching palette and illustrated WebP background live in `public/assets/styles.css` and `public/assets/`.
 - `public/assets/main.js` reads `window.location.hostname` and applies the right
   brand to the headings, meta tags and form attribution field.
-- The audit form sends requests to Google Forms. Localhost, GitHub Pages and
+- The audit form sends requests to Google Forms. Localhost, GitHub Pages, Netlify pull request previews and
   `?preview=1` simulate confirmation without posting to Google Forms or recording a lead.
 - DM Sans and Source Serif 4 are served locally. The licenses are in `public/assets/`.
 

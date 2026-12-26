@@ -3,6 +3,7 @@
   const params = new URLSearchParams(location.search);
   const host = location.hostname.replace(/^www\./, "").toLowerCase();
   const preview = params.has("preview") || /\.github\.io$/.test(host)
+    || /^deploy-preview-\d+--.+\.netlify\.app$/.test(host)
     || ["localhost", "127.0.0.1", "[::1]", ""].includes(host);
   const base = location.origin + location.pathname.replace(/index\.html$/, "");
   const headline = "Practical AI for " + cfg.region + " " + cfg.audience;

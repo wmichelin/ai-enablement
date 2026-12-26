@@ -58,6 +58,31 @@ window.resolveSiteConfig = function () {
   return window.SITE_CONFIG[host] || window.SITE_CONFIG_DEFAULT;
 };
 
-var site = window.resolveSiteConfig();
+// Resolve the brand before the browser encounters the first visible element.
+window.site = window.resolveSiteConfig();
 document.documentElement.dataset.theme = site.theme;
 document.querySelector('meta[name="theme-color"]').content = site.themeColor;
+
+if (document.currentScript.hasAttribute("data-landscape")) {
+  const landscape = new Image();
+  landscape.fetchPriority = "high";
+  landscape.src = "assets/" + site.theme + ".webp";
+  landscape.decode().then(() => {
+    document.documentElement.classList.add("landscape-ready");
+  }).catch(() => { /* Keep the small embedded landscape if the download fails. */ });
+}
+
+// The browser can paint a partial HTML response. Bind copy as it arrives,
+// then stop observing before the deferred form code runs.
+function bindSiteCopy() {
+  document.querySelectorAll("body [data-bind]").forEach(function (el) {
+    const value = site[el.dataset.bind];
+    if (value != null && el.textContent !== value) el.textContent = value;
+  });
+}
+const copyObserver = new MutationObserver(bindSiteCopy);
+copyObserver.observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener("readystatechange", function () {
+  copyObserver.disconnect();
+  bindSiteCopy();
+}, { once: true });

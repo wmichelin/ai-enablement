@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2563eb" />
-      <stop offset="1" stop-color="#1e40af" />
-    </linearGradient>
+    <clipPath id="disc"><circle cx="24" cy="24" r="22"/></clipPath>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)" />
-  <text x="32" y="42" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-    font-size="26" font-weight="800" fill="#ffffff" text-anchor="middle">AI</text>
+  <g clip-path="url(#disc)">
+    <circle cx="24" cy="24" r="22" fill="#ffcc95"/>
+    <path fill="#31445c" d="M0 23 10 17 26 27 34 21 49 26V49H0Z"/>
+    <path fill="#121f37" d="M0 25Q14 24 25 32L40 26H50V49H0Z"/>
+    <path fill="#ffcc95" d="M-1 28q12-4 23 1c11 4 16 1 23-1l5 23H-1Z"/>
+    <path fill="#121f37" d="M-1 30q12-4 23 1c11 4 16 1 23-1v4c-7 2-12 5-23 1q-11-5-23-1ZM0 36q13-4 22 1c11 4 16 1 23-1v3c-7 2-12 5-23 1q-11-5-23-1Z"/>
+  </g>
 </svg>

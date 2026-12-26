@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <style>html { background-color: #101d33; }</style>
+    <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRT9H3H2EL"></script>
     <script>
@@ -11,8 +18,6 @@
         gtag('config', 'G-DRT9H3H2EL');
       }
     </script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-bind="title">AI for small &amp; medium businesses</title>
     <meta name="description" data-bind="description" content="Work with a local forward deployed engineer in North Carolina to automate everyday tasks with AI. Start with a free workflow audit in person or by phone." />
     <meta name="keywords" data-bind="keywords" content="forward deployed engineer, AI consulting North Carolina, LLM integration" />
@@ -41,8 +46,8 @@
     <!-- Structured data for local SEO (filled per-domain by main.js) -->
     <script type="application/ld+json" id="ld-json">{}</script>
 
-    <script src="assets/config.js"></script>
-    <link rel="preload" href="assets/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="assets/config.js" data-landscape></script>
+    <script defer src="assets/main.js"></script>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body id="top">
@@ -56,7 +61,7 @@
         <img src="favicon.svg" alt="" width="42" height="42">
         <span data-bind="brand">NC Artificial Intelligence</span>
       </a>
-      <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden></button>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false"></button>
       <nav aria-label="Main navigation" id="navigation">
         <a href="#services">Use cases</a>
         <a href="#how">How it works</a>
@@ -204,6 +209,5 @@
       <p data-bind="locationLine"></p>
       <p>&copy; <span data-bind="year">2026</span> · <a href="privacy.html">Privacy policy</a></p>
     </footer>
-    <script src="assets/main.js"></script>
   </body>
 </html>

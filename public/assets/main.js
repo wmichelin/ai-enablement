@@ -1,5 +1,5 @@
 (function () {
-  const cfg = window.resolveSiteConfig();
+  const cfg = window.site;
   const params = new URLSearchParams(location.search);
   const host = location.hostname.replace(/^www\./, "").toLowerCase();
   const preview = params.has("preview") || /\.github\.io$/.test(host)
@@ -13,19 +13,18 @@
     ogTitle: headline + " | " + cfg.brand,
     ogImageAbs: new URL(cfg.ogImage, location.href).href,
     canonical: base,
-    year: String(new Date().getFullYear()),
   };
 
-  document.querySelectorAll("[data-bind]").forEach(function (el) {
+  document.head.querySelectorAll("[data-bind]").forEach(function (el) {
     const value = values[el.dataset.bind];
     if (value == null) return;
     if (el.tagName === "META") el.content = value;
     else if (el.tagName === "LINK") el.href = value;
     else el.textContent = value;
   });
+  document.querySelector('[data-bind="year"]').textContent = new Date().getFullYear();
   const menu = document.querySelector(".menu-toggle");
   if (menu) {
-    menu.hidden = false;
     menu.addEventListener("click", () => {
       menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
     });
